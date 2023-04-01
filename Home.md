@@ -11,7 +11,7 @@ Players must be a part of your island to teleport without a request and to inter
 * [Screenshots](#Screenshots)
 
 ## Download
-This mod can be downloaded from curse forge [here](https://beta.curseforge.com/minecraft/mc-mods/sky-vaulters-support). Or you can compile the repositorys code using gradle.
+This mod can be downloaded from curse forge [here](https://www.curseforge.com/minecraft/mc-mods/sky-vaulters-support). Or you can compile the repositorys code using gradle.
 
 ## Support
 For support with the mod, the discord server can be joined via invite: [discord.gg/sxdyfVXADz](https://discord.gg/sxdyfVXADz).  
