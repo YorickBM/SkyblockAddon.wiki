@@ -1,6 +1,6 @@
 Your island protection offers high customization to allow protection of your island, but also allow for certain interactions to be done as you desire. Think of a community XP farm, that they may use.
 
-### Contents
+## Contents
 * [Permission Groups](#Permission-Groups)
 * [Permissions](#Permissions)
 
