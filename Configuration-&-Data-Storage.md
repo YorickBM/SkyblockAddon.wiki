@@ -11,7 +11,8 @@ Every island's data is kept in the world data/configuration file, which can be l
 
 The coordinates the mod will use when the player is transferred to the spawn and the location where the next island will be generated are both editable in this data file. The explanation for the island data within this file may be found [here](#Island-Data).
 
-Be careful when modifying this file since if something goes wrong at the startup, the mod may not necessarily be disabled. All data may be overwritten and lost upon shutdown. Make sure to create a backup before modifying any data within this file!
+Be careful when modifying this file since if something goes wrong at the startup, the mod may not necessarily be disabled. All data may be overwritten and lost upon shutdown. Make sure to create a backup before modifying any data within this file!  
+**Be advised to NOT edit this file! The mod uses these parameters to calculate island positions, if modified these calculations may be wrong and allow errors/unexpected behavior to occur.**
 
 ![World Data NBTExplorer](https://i.imgur.com/c5FJLFV.png)
 
