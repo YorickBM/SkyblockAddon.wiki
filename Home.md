@@ -6,6 +6,8 @@ Players must be a part of your island to teleport without a request and to inter
 ## Wiki Contents
 * [Commands](https://github.com/YorickBM/SkyblockAddon/wiki/Commands)
 * [Configuration & Data Storage](https://github.com/YorickBM/SkyblockAddon/wiki/Configuration-&-Data-Storage)
+* [Island GUI](https://github.com/YorickBM/SkyblockAddon/wiki/Island-GUI)
+* [Island Permissions](https://github.com/YorickBM/SkyblockAddon/wiki/Island-Permissions)
 * [Mod Download](#Download)
 * [Support](#Support)
 * [Screenshots](#Screenshots)
