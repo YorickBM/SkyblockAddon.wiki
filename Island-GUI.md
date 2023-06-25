@@ -13,11 +13,11 @@ Based on these settings, users that are part of your island and players not part
 ## GUI types & Access
 The command '/island' will open the GUI for the island you are a member or owner of, if you are on your island. If not it will open a GUI that allows you to teleport back to your island, or teleport to any island with teleport setting to everyone.  
   
-Are you not part of an island yet? Then a GUI will open that allows you to create your own island, or join any island with invitation setting set to everyone.
+Are you not part of an island yet? Then a GUI will open that allows you to create your own island, or join any island with an invitation setting set to everyone.
 
 ## GUI Options
-Your island GUI offers different options, if you are a member you can teleport to your island, view all its members, leave the island. If the setting is set of invitation to members, you are also able to invite players to your island whom are not part of one yet.  
+Your island GUI offers different options, if you are a member you can teleport to your island, view all its members, and leave the island. If your an admin within the island members, you are able to configure island settings and invite new members. You will also be able to kick, promote and demote other members on the island. The only member whom you can not kick or demote is the island owner.
   
-As a owner of an island, you are able to change the islands settings. You are able to change several settings, such as the islands teleport location, the biome that the island is in and the island permissions can be configured. All island permissions and their description can be found [here](https://github.com/YorickBM/SkyblockAddon/wiki/Island-Permissions#Permissions).
+The island settings offers several options, such as the islands teleport location, the biome that the island is in and the island permissions can be configured. All island permissions and their description can be found [here](https://github.com/YorickBM/SkyblockAddon/wiki/Island-Permissions#Permissions).
   
 
