@@ -20,9 +20,6 @@ Players can use several different commands from the mod, each command is prefixe
 ### /Island Invite <playername>  
 > You can invite a player to your island by using the command `/island invite <playername>`. This will send the given in-game name a request to join your island. This can only be done if the player is not part of an island yet.
 
-### /Island Accept <playername> 
-> To accept a teleportation request or island invitation request the command `/island accept <playername>` may be used. This command will only accept the last given teleportation or invitation request. 
-
 ## Admin Commands
 These commands are only accessible for players with permission level 3 or higher. All these commands start with prefix `/island admin` and can only be executed within the overworld.
 
