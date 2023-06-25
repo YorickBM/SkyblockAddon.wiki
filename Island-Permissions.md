@@ -5,18 +5,22 @@ Your island protection offers high customization to allow protection of your isl
 * [Permissions](#Permissions)
 
 ## Permission Groups
-Your island access is divided into three groups, the owner group, members group, everyone group. You can set all the permissions to one of these groups, where as members cannot do anything set for owner group, everyone cannot do anything set for members group. 
+Your island access is divided into two different categories: groups for members, and groups for non-members.
+- Admin group, allows members to change the island settings and promote/demote other members to and from admin.
+- Member group, players who are part of your island but cannot change settings.
+- Coop group, players who are NOT part of your island, but have special privileges.
+- Friend group, players who are NOT part of your island, but have special privileges.
+- Miscellaneous group, players who are NOT part of your island, but have special privileges.
+- Default group, anyone who is not part of your island belongs to this group
+
+All groups can be given through the GUI, admins may only be made from people already in member group.
+Member group requires an invitation to be accepted before the player joins this group.
+Coop, Friend, and Miscellaneous groups can be given to players without requiring an invitation.
   
-Through the island GUI the owner of the island, may change the required permission group for a island permission. Every permission is defaulted to island members.
+Through the island GUI, the owner and admins of the island may change the permissions for a group on the island. Every permission defaults to island members.
 
 ## Permissions
-To offer high customization and high protection of your island their are several individual permissions to be set. Below we have a description for each permission able to be configured. Any type of permission that cannot be altered will by default be allowed for everyone.
-  
-### Teleport Requests
-> This permission sets the group whom may accept teleport requests to the island, if this is set to everyone. No requests will need to be accept as anyone can teleport to the islands spawn.
-  
-### Invite New Members
-> Allow whom may invite new members onto your island, by settings this to everyone no invitations need to be made. Everyone will be able to join your island as a member without invite.
+To offer high customization and high protection of your island there are several individual permissions to be set. Below we have a description for each permission able to be configured. Any type of permission that cannot be altered will by default be allowed for everyone.
   
 ### Place Blocks
 > Allow group to place blocks on your island, this contains any kind of non fluid block within the game.
@@ -28,7 +32,10 @@ To offer high customization and high protection of your island their are several
 > This permission allows you to set who may trample your crops. Trampling a crop will destroy the farmland the crop is planted on, converting it back to dirt.
 
 ### Interact with Blocks
-> This permission allows you to set whom can interact with blocks, this does NOT include redstone blocks. Only blocks which have any form of GUI attached for interaction, I.E. Crafting Table, Storage System, Brewing Stand, Chest, Villagers, ...
+> This permission allows you to set who can interact with blocks, this does NOT include redstone blocks. Only blocks which have any form of GUI attached for interaction, I.E. Crafting Table, Storage System, Brewing Stand, Chest, Villagers, ...
+
+### Interact with Redstone
+> This permission allows you to set who can interact with redstone, I.E. repeater, comparator, Lever, ...
 
 ### Use Enderpearl
 > Allow who can use enderpearls on your island to teleport.
