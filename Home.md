@@ -19,6 +19,13 @@ This mod can be seen in use on: vh3.yorickblom.nl.
 * [Support](#Support)
 * [Screenshots](#Screenshots)
 
+## Quick Installation
+How do I install this mod to run a skyblock server?
+1. Start a single player skyblock world, this will generate a void world with a single island.
+2. Remove the mod `teralith` from your server mod folders, this mod will otherwise generate chunks even in a void world!
+3. Put the singleplayer world you generated into your server folder. So it will become your server world.
+4. Run the server and generate the first island with `/island create`!
+
 ## Download
 This mod can be downloaded from curse forge [here](https://www.curseforge.com/minecraft/mc-mods/sky-vaulters-support). Or you can compile the repositorys code using gradle.
 
