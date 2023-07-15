@@ -21,10 +21,25 @@ Players can use several different commands from the mod, each command is prefixe
 > You can invite a player to your island by using the command `/island invite <playername>`. This will send the given in-game name a request to join your island. This can only be done if the player is not part of an island yet.
 
 ## Admin Commands
-These commands are only accessible for players with permission level 3 or higher. All these commands start with prefix `/island admin` and can only be executed within the overworld.
+These commands are only accessible for players with permission level 3 or higher. All these commands start with the prefix `/island admin` and can only be executed within the overworld.
 
-### /Island admin getId <playername>
-> To get the id of an island the player is part of the command `/Island Admin getId <playername>` may be used. This will give you a message with the island id, when clicked the island id will be copied to your clipboard.
+### /island admin getId <playername>
+> Allows you to get the island Id for a specific user in-game.
 
-### /Island admin setId <playername> <id>
-> TO set a players island this is done with an island Id, the command `/Island admin setId <playername> <id>` allows this to be done. The player is required to be online, and in the overworld. On completion of the command, the player will also be teleported to his/her new island. This command will override if a player is already part of an existing island. 
+### /island admin where
+> Retrieve the island Id you are currently standing on. 
+
+### /island admin addmember <playername> <islandId>
+> Add the player as a member to the island with the given islandId.
+
+### /island admin kick <playername>
+> Kick a player from their island, this will instantly remove the player from the island no matter what rank.
+
+### /island admin demote <playername>
+> Demote a player within their island, such as an owner -> admin, admin -> member. A new owner will be automatically set.
+
+### /island admin promote <playername>
+> Promote a player within the island, such as an member -> admin, admin -> owner. The active owner will be replaced!
+
+### /island admin setowner [islandId] <playername>
+> Set the owner of an island to be your player, it can be either the player's own island if no [islandId] is given. Or as an owner of the given [islandId]. Active owners will be replaced, and the player is removed from their island if they are to be made owner of a different island.
