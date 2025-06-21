@@ -42,7 +42,7 @@ Purges **abandoned islands** (those with no owner or members).
   `/island admin purge 20`
 
 - Optionally clear the purge cache:  
-  `/island admin purge 20 true`
+  `/island admin purge 20 1`
 
 ⚠️ **Warning:** This action is **irreversible**. Purged data is permanently deleted.
 
