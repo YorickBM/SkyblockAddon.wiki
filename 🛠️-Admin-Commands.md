@@ -1,83 +1,113 @@
-Admin commands allow server administrators to manage islands without needing direct access to the data files. These commands are only available to **Gamemasters or higher**.
-
-## 🔐 Permissions
-
-To give a player access to these commands:
-- Use `/op <player>` in the server console.
-- Then edit `ops.json` and set their permission level to **2 or higher**.
-- Default `/op` gives **level 4**.
+This section details all available administrative commands for managing islands. These commands are restricted to players with **Gamemaster** access or higher.
 
 ---
 
-## 📜 Command List
+## Granting Access to Admin Commands
 
-### `/island admin addMember <islandId> <player|uuid>`
-Adds a player to an existing island:
-- If the island has **no owner**, the player becomes the **new owner**.
-- Can accept either an **online player's name** or their **UUID**.
+To allow a player to use these commands, you must give them operator permissions with a sufficient permission level:
 
----
+1. Use `/op <player>` from the server console.
+2. Open `ops.json` in your server root.
+3. Set the `level` to **2** or higher.
 
-### `/island admin getId [player|uuid]`
-Returns the **island ID**:
-- If **no argument** is given, returns the island ID the executor is standing on.
-- If a **player name or UUID** is provided, returns the island ID they are a part of.
+By default, the `/op` command assigns level 4.
 
----
-
-### `/island admin menu [islandId]`
-Opens the **island menu**:
-- Without arguments: opens the menu for the island you're standing on.
-- With `islandId`: opens that island’s menu.
-
----
-
-### `/island admin purge <islandId|amount> [clearCache]`
-Purges **abandoned islands** (those with no owner or members).
-
-- Purge a specific island:  
-  `/island admin purge 12345`
-
-- Purge multiple islands:  
-  `/island admin purge 20`
-
-- Optionally clear the purge cache:  
-  `/island admin purge 20 1`
-
-⚠️ **Warning:** This action is **irreversible**. Purged data is permanently deleted.
-
----
-
-### `/island admin tp <islandId>`
-Teleports you to the **island with the given ID**.
-
----
-
-### `/island admin reload`
-Reloads dynamic configurations:
-- Includes GUIs, registries, and the main `toml` config file.
-
----
-
-### `/island admin debug`
-Toggles debug mode in the console:
-- Logs internal permission checks.
-- Shows trigger types, evaluated permissions, and access decisions.
-- Useful for troubleshooting permission registry changes.
-
----
-
-## 🧙 What is a Gamemaster?
-A **Gamemaster** is any player with **permission level 2 or higher** (as configured in `ops.json`).  
-They can access all admin-level commands but **do not** have full server control like level 4 operators.
-
+Example:
 ```json
 {
   "uuid": "player-uuid",
-  "name": "GamemasterName",
+  "name": "AdminUser",
   "level": 2,
   "bypassesPlayerLimit": false
 }
 ```
+
+A level 2 operator is considered a **Gamemaster**, granting access to all admin commands without full server control.
+
+---
+
+## `/island admin addMember <islandId> <player|uuid>`
+
+Adds a player to an island. If the island has no current owner, this command promotes the added player to the owner role.
+
+- Use a player’s name if they’re online.
+- Use their UUID if they are offline.
+
+This is useful for manually reassigning or restoring island ownership.
+
+---
+
+## `/island admin getId [player|uuid]`
+
+Retrieves the island ID in two different ways:
+
+- If no argument is provided, it returns the ID of the island the command sender is currently standing on.
+- If a player name or UUID is provided, it returns the island ID that player belongs to.
+
+This command is useful for tracking or debugging island ownership and structure.
+
+---
+
+## `/island admin menu [islandId]`
+
+Opens the island GUI associated with the given ID.
+
+- If no ID is specified, the GUI of the island at your current position will open.
+- If an ID is provided, the corresponding island’s menu is opened remotely.
+
+Useful for quickly reviewing or managing remote island data.
+
+---
+
+## `/island admin purge <islandId|amount> [clearCache]`
+
+Permanently deletes abandoned islands, i.e., islands with **no owner or members**.
+
+You can use this command in two ways:
+
+- **Targeted purge:**  
+  Use an exact island ID to remove a specific island.
+
+  Example: `/island admin purge 1483`
+
+- **Batch purge:**  
+  Remove up to X abandoned islands in one operation.
+
+  Example: `/island admin purge 20`
+
+- Optionally, you can include `true` at the end to **clear any cached purge data**, which resets the queue and cancels currently pending purges.
+
+⚠️ **This action is irreversible. Use with extreme caution.**
+
+---
+
+## `/island admin tp <islandId>`
+
+Teleports the executor to the island identified by the given ID. This command is useful for inspecting islands, especially during moderation or troubleshooting.
+
+---
+
+## `/island admin reload`
+
+Reloads all dynamic configuration files, including:
+
+- The island and GUI registries
+- The main `skyblockaddon-common.toml` configuration file
+
+Does not require a server restart and is useful after updating config values or GUI layouts.
+
+---
+
+## `/island admin debug`
+
+Toggles verbose debug logging in the server console.
+
+When enabled, the server will log detailed information for every permission-related check, including:
+
+- What triggered the check (e.g. block place, interaction)
+- What permissions were evaluated
+- Whether access was allowed or denied
+
+This command is extremely helpful when customizing permissions or troubleshooting unexpected behaviors with access control.
 
 ---
