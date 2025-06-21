@@ -17,7 +17,7 @@ Creates a brand new island for the player executing the command.
 Players must not already be a member of another island. This action may be restricted by a configurable cooldown to prevent spam or abuse.
 
 ⚙️ Cooldown settings can be adjusted via the mod configuration file.  
-👉 See the [Island Creation Cooldown Settings](#) wiki page for more info.
+👉 See the [Mods Configuration TOML](https://github.com/YorickBM/SkyblockAddon/wiki/Mods-Configuration-TOML#island-configurations) wiki page for more info.
 
 ---
 
