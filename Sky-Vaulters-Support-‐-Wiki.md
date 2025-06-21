@@ -1,4 +1,3 @@
-# Sky Vaulters Support - Wiki
 Sky Vaults Support is a SkyBlock addon for server-sided skyblock support. The mod is developed in inspiration to support simple multiplayer server for the modpack "Vaulthunterd 3rd Edition" by iskall85. However the mod may be used for other modpacks, as it offers server-sided skyblock support. Below are out-of the box supported modpacks for the mod, any not out of the box modpack also works fine. Requires some JSON configuration to be done by yourself.
 
 ## Out-of-the-box modpacks
