@@ -7,7 +7,7 @@ File location:
 
 ---
 
-## `[config.island]` – Island Configurations
+## Island Configurations
 
 This section defines settings related to island spawning, visuals, and command usage.
 
@@ -24,7 +24,7 @@ This section defines settings related to island spawning, visuals, and command u
   cooldown = "5"
 ```
 
-### Explanation:
+**Explanation:**
 - `spawn.height`:  
   Determines the Y-level at which the island structure (e.g., NBT schematic) will be placed when created.
 
@@ -36,20 +36,20 @@ This section defines settings related to island spawning, visuals, and command u
 
 ---
 
-## `[config.permissions]` – Permission Debug
+## Permission Debug
 
 ```toml
 [config.permissions]
 debug = "FALSE"
 ```
 
-### Explanation:
+**Explanation:**
 - `permissions.debug`:  
   When `TRUE`, logs permission-related events to the console. Helpful when configuring custom permissions in the permission registry.
 
 ---
 
-## `[config.purge]` – Purge System Settings
+## Purge System Settings
 
 These settings control the performance and behavior of island purging routines.
 
@@ -63,7 +63,7 @@ concurrent = "1"
 blocks = "800"
 ```
 
-### Explanation:
+**Explanation:**
 - `purge.batch_time`:  
   Time delay between purge task batches, in game ticks (20 ticks = 1 second). Adjust to avoid lag spikes.
 
