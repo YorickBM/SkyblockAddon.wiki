@@ -4,12 +4,21 @@ Sky Vaults Support is a SkyBlock addon for server-sided skyblock support. The mo
 The mod automatically detects which mods are found within your server and, based on this generates a configuration file for the permissions for that modpack. Currently certified and supported mod packs:
 
 - "[Vault Hunters S3](https://legacy.curseforge.com/minecraft/modpacks/vault-hunters-1-18-2)" by Iskall85.
+- "[Wold's Vaults](https://www.curseforge.com/minecraft/modpacks/wolds-vaults)" by the_iwolfking.
 - A minimal configuration will be used if none of the above is found.
 
 ## Server Setup - Vault Hunters S3
 Setting up a skyblock server for Vault Hunters is quite simple and done quickly. After downloading the server files and running the setup you need todo the following four steps:
 1. Remove the mod Terralith from the mods folder
 2. Add this mod into the mods folder
+3. Change level-type from `default` to `the_vault:sky_vaults`
+4. Make sure to remove the world instance if generated
+After this you can simply bootup the server, and create the first island with `/island create`. We suggest creating the first island yourself to be used as your spawn location for new players. 
+
+## Server Setup - Wold's Vaults
+Setting up a skyblock server for Wold's Vaults is quite simple and done quickly. After downloading the server files and running the setup you need todo the following four steps:
+1. Remove the mods Terralith, Tectonic, all of Yung'X mods (I.E. Yung's Ocean Temple... etc) from the mods folder
+2. Add this mod to the mods folder
 3. Change level-type from `default` to `the_vault:sky_vaults`
 4. Make sure to remove the world instance if generated
 After this you can simply bootup the server, and create the first island with `/island create`. We suggest creating the first island yourself to be used as your spawn location for new players. 
