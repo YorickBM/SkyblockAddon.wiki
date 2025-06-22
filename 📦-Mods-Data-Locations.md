@@ -26,20 +26,6 @@ You can create and use your own custom island by exporting a structure using Min
 
 ---
 
-## GUIs
-
-> ⚙️ *Work in Progress*  
-This section will detail how GUI menus are defined and configured in a future update.
-
----
-
-## Registries
-
-> ⚙️ *Work in Progress*  
-More information on custom registries and how the mod handles them will be added soon.
-
----
-
 ## Mod Language / Localization
 
 The mod supports full customization of all user-facing messages through a language file located at:
