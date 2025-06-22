@@ -7,22 +7,26 @@ The mod automatically detects which mods are found within your server and, based
 - "[Wold's Vaults](https://www.curseforge.com/minecraft/modpacks/wolds-vaults)" by the_iwolfking.
 - A minimal configuration will be used if none of the above is found.
 
-## Server Setup - Vault Hunters S3
-Setting up a skyblock server for Vault Hunters is quite simple and done quickly. After downloading the server files and running the setup you need todo the following four steps:
+## Support
+For support with the mod, the discord server can be joined via invite: [discord.gg/sxdyfVXADz](https://discord.gg/sxdyfVXADz).
+Have you found bugs, issues, and/or errors that can be reported within this GitHub Repository under issues? When creating an issue, describe the events that made the error, issue or bug occur, and the version of the mod that you are using. Console log/error code that is given in the console and/or in-game.
+
+## Server Setup
+Setting up a skyblock server with the mod is quite simple and done quickly. After downloading the server files, for the modpack you wish to use it with, and running the setup you need todo the below steps depending on the modpack. After the steps below you can simply bootup the server, and create the first island with `/island create`. We suggest creating the first island yourself to be used as your spawn location for new players. 
+
+### Vault Hunters S3
 1. Remove the mod Terralith from the mods folder
 2. Add this mod into the mods folder
 3. Change level-type from `default` to `the_vault:sky_vaults`
 4. Make sure to remove the world instance if generated
-After this you can simply bootup the server, and create the first island with `/island create`. We suggest creating the first island yourself to be used as your spawn location for new players. 
 
-## Server Setup - Wold's Vaults
-Setting up a skyblock server for Wold's Vaults is quite simple and done quickly. After downloading the server files and running the setup you need todo the following four steps:
+### Wold's Vaults
 1. Remove the mods Terralith, Tectonic, all of Yung'X mods (I.E. Yung's Ocean Temple... etc) from the mods folder
 2. Add this mod to the mods folder
 3. Change level-type from `default` to `the_vault:sky_vaults`
 4. Make sure to remove the world instance if generated
-After this you can simply bootup the server, and create the first island with `/island create`. We suggest creating the first island yourself to be used as your spawn location for new players. 
 
-## Support
-For support with the mod, the discord server can be joined via invite: [discord.gg/sxdyfVXADz](https://discord.gg/sxdyfVXADz).
-Have you found bugs, issues, and/or errors that can be reported within this GitHub Repository under issues? When creating an issue, describe the events that made the error, issue or bug occur, and the version of the mod that you are using. Console log/error code that is given in the console and/or in-game.
+### Generic
+1. Remove any world generating mods from the mods folder
+2. Add this mod to the mods folder
+3. Add void world created from single player in the server folder
