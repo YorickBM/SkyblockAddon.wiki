@@ -1,3 +1,0 @@
-## Island Configurations
-
-## Purge Configurations
