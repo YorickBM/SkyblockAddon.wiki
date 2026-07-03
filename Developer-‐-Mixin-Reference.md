@@ -29,7 +29,7 @@ We got this wrong once: `VaultPortalMixinConfig` used `method = "entityInside"` 
 
 ## When do you NOT need a mixin?
 
-All of the Create, Copycats, Chestmonster, and most other mod integrations need **zero mixins**, even for complex GUIs (storage networks, machines, train assembly). That's because they all work through a normal `Block#use()` override, which the generic `PermissionEvents.onRightClickBlock` listener (which listens for every block from every mod) already catches. Verify this with `javap -p <BlockClass>` — do you see a `m_6227_`/`use(...)` override that ultimately traces back to the vanilla `Block` class? Then a normal permission entry is all you need, as described in [Adding Support for a New Mod](Adding-Support-For-A-New-Mod).
+All of the Create, Copycats, Chestmonster, and most other mod integrations need **zero mixins**, even for complex GUIs (storage networks, machines, train assembly). That's because they all work through a normal `Block#use()` override, which the generic `PermissionEvents.onRightClickBlock` listener (which listens for every block from every mod) already catches. Verify this with `javap -p <BlockClass>` — do you see a `m_6227_`/`use(...)` override that ultimately traces back to the vanilla `Block` class? Then a normal permission entry is all you need, as described in [Adding Support for a New Mod](Configuration-‐-Adding-Support-for-a-New-Mod).
 
 ## Client/server desync on denied interactions
 
