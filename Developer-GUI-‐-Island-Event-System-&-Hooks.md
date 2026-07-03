@@ -69,7 +69,7 @@ Not every action is as simple. `onSetGroupPermissionEvent` reads:
 - `permission_id` (a `String`) from the **clicked item's own NBT**, under its `"skyblockaddon"` compound tag — i.e. `event.getClickedItem().getTagElement("skyblockaddon").getString("permission_id")`.
 - `group_id` (a `UUID`) from the **menu session's data** — i.e. `event.getHolder().getData().getUUID("group_id")`.
 
-If either key is missing, the event is denied outright (`setResult(Event.Result.DENY)`). This is the same NBT-driven context mechanism described in [Hooking a Custom Client GUI](Hooking-A-Custom-Client-GUI) — the permission menu's `guis/set_permission.json` bakes `permission_id` into each permission's icon item, and the `group_id` is carried on the `ServerInterface` for as long as that group's permission screen is open.
+If either key is missing, the event is denied outright (`setResult(Event.Result.DENY)`). This is the same NBT-driven context mechanism described in [Hooking a Custom Client GUI](Developer-GUI-‐-Custom-Client-GUI) — the permission menu's `guis/set_permission.json` bakes `permission_id` into each permission's icon item, and the `group_id` is carried on the `ServerInterface` for as long as that group's permission screen is open.
 
 **Practical implication:** to trigger this kind of action from outside a real GUI session, you need to construct a `ServerInterface` whose `getData()` already contains the right session keys, and/or an `ItemStack` with the right `"skyblockaddon"` NBT — not just plain constructor arguments. For most third-party use cases, it's simpler and more robust to just **listen** to the resulting notification event (see below) than to try to synthesize one of these action events from scratch.
 
