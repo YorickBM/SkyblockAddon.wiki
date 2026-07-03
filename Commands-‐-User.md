@@ -1,4 +1,4 @@
-All player commands live under `/island` (with `/is` as an alias for the root command). For admin-only commands, see [Admin Commands](Admin-Commands).
+All player commands live under `/island` (with `/is` as an alias for the root command). For admin-only commands, see [Admin Commands](Commands-‐-Admin).
 
 | Command | Description |
 |---|---|
@@ -10,7 +10,7 @@ All player commands live under `/island` (with `/is` as an alias for the root co
 | `/island request_tp <player>` | Asks a player for permission to teleport to them/their island. |
 | `/island travel` | Opens the travel menu (`skyblockaddon:travel`) — quickly navigate between known destinations. |
 | `/island hub` | Teleports you back to the central hub world/location. |
-| `/island group <groupname> addMember <player>` | Adds a player to a specific permission group within your island (see [Permission System](Permission-System) for what groups mean). |
+| `/island group <groupname> addMember <player>` | Adds a player to a specific permission group within your island (see [Permission System](Configuration-‐-Permission-System) for what groups mean). |
 
 ## Notes
 
@@ -19,5 +19,5 @@ All player commands live under `/island` (with `/is` as an alias for the root co
 - `/island group ... addMember ...` only changes *group membership within* your island — changing *which permissions* that group has is done through the in-game permission menu (category → toggle permission), not a separate command.
 
 ## See also
-- [Permission System](Permission-System) for the underlying logic of groups and permissions.
-- [Data & Storage](Data-Storage) for where island and membership data is kept.
+- [Permission System](Configuration-‐-Permission-System) for the underlying logic of groups and permissions.
+- [Data & Storage](Configuration-‐-Data-&-Storage) for where island and membership data is kept.
