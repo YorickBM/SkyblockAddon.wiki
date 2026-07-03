@@ -3,7 +3,7 @@ All admin commands live under `/island admin ...` and require op level (permissi
 | Command | Description |
 |---|---|
 | `/island admin reload` | Reloads every `registries/permissions/*.json` and `registries/groups/*.json`, and every `guis/*.json` file, from disk. Reports how many permissions and GUIs were loaded. Use this after manually editing a JSON file. |
-| `/island admin debug <true\|false>` | Toggles `[PermCheck]` debug logging (see [Reading PermCheck Debug Logs](Reading-PermCheck-Debug-Logs)). Off by default — don't leave it on permanently on a busy server, it produces a lot of log lines. |
+| `/island admin debug <true\|false>` | Toggles `[PermCheck]` debug logging (see [Reading PermCheck Debug Logs](Developer-‐-Reading-PermCheck-Debug-Logs)). Off by default — don't leave it on permanently on a busy server, it produces a lot of log lines. |
 | `/island admin getId <player>` | Looks up a player's island ID. Handy to feed into other admin commands that expect an island ID. |
 | `/island admin menu <island_id>` | Opens the overview menu (`skyblockaddon:overview`) for a specific island on your behalf, without it being your own island — for moderation/inspection. |
 | `/island admin tp <player>` | Teleports you to the given player's island, bypassing permissions. |
@@ -19,5 +19,5 @@ All admin commands live under `/island admin ...` and require op level (permissi
 - **`load`** overwrites existing island data for the given uuid if it already exists.
 
 ## See also
-- [Reading PermCheck Debug Logs](Reading-PermCheck-Debug-Logs) for what you'll see after `/island admin debug true`.
-- [Data & Storage](Data-Storage) for exactly what gets reloaded by `/island admin reload`.
+- [Reading PermCheck Debug Logs](Developer-‐-Reading-PermCheck-Debug-Logs) for what you'll see after `/island admin debug true`.
+- [Data & Storage](Configuration-‐-Data-&-Storage) for exactly what gets reloaded by `/island admin reload`.
