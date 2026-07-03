@@ -114,6 +114,39 @@ See [Mixin Reference](Developer-‐-Mixin-Reference) for the full list including
 
 Permissions for the same trigger are checked **in order** (in practice, lower `priority` is evaluated first — verify this locally using the debug log, see [Reading PermCheck Debug Logs](Developer-‐-Reading-PermCheck-Debug-Logs)). As soon as the **first applicable** (non-ignored) permission is found, it alone decides the result — permissions further down the list are never checked. This is exactly why an accidental "matches everything" permission with a low priority (like the `anvils` example) can cause so much damage: it gets found first and blocks everything listed after it, for blocks it actually has nothing to do with.
 
+## Dynamic "Contains" lore (mod-aware)
+
+Instead of hand-writing a "Contains: X, Y, Z" lore line — which is how every permission used to look, and the source of a lot of inconsistency — a permission can declare a structured `"contains"` list instead:
+
+```json
+{
+  "id": "redstone_delays",
+  ...
+  "contains": [
+    {"mod": "minecraft", "label": "Repeater"},
+    {"mod": "minecraft", "label": "Comparator"},
+    {"mod": "create", "label": "Create Repeater/Extender variants"}
+  ]
+}
+```
+
+At render time, `PermissionLoreBuilder.buildContainsLoreLine(...)` filters this list down to only the entries whose `mod` is actually loaded on this server (`ModList.isLoaded(...)`), then joins the survivors into a single line (`white` labels, `gray` commas), appended right after the standard status boilerplate. If none of the tagged mods are loaded, no "Contains" line is added at all — there's no empty/dangling line.
+
+This is what replaced the old "Contains: All fence gate variants. If Macaw's Fences is installed: all railing gates." style of hand-written conditional text — instead:
+
+```json
+"contains": [
+  {"mod": "minecraft", "label": "Fence Gates"},
+  {"mod": "mcwfences", "label": "Railing Gates"}
+]
+```
+
+The `mod` field can be omitted (or left empty) for an entry that should always show regardless of what's loaded — useful for describing the permission's own base mod, which is always guaranteed to be loaded anyway.
+
+Use this instead of writing "Contains: ..." as static lore whenever a permission covers more than one item, especially when some of those items only exist if an optional companion mod is also installed. Reserve a plain static "Allows: ..." lore line (written directly, no special field) for a single behavioral description rather than a list of things (see `create_seats` or `vh_enter_vault` for examples) — that doesn't need mod-filtering since it's inherent to the permission's own mod, which must already be loaded for the permission to exist at all.
+
+This is a permission-specific mechanism, not part of the generic `guis/*.json` schema — see [Configuring GUIs via JSON](Configuration-‐-Configuring-GUIs-Via-JSON) for how plain, static lore lines work in menu files in general.
+
 ## Checklist for a new permission
 
 1. Does a generic group (`doors`, `redstone_switches`, etc.) already cover this block anyway? If so, do nothing.
