@@ -5,7 +5,7 @@ This wiki is aimed at modpack maintainers/developers who:
 - want to configure permissions for a (new) mod,
 - want to understand why a given interaction is or isn't blocked,
 - want to modify the mods configuration,
-- want to run administratieve operations,
+- want to run administrative operations,
 - or work on SkyblockAddon's Java code directly.
 
 For purely player-facing help (how do I make an island, how do I invite someone), see the [User Commands](User-Commands) page.
