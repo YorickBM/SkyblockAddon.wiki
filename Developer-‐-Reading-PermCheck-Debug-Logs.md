@@ -1,4 +1,4 @@
-Enable debug logging with [`/island admin debug true`](Comands---Admin) to see, for every interaction, exactly how the permission system arrived at its decision. Turn it back off with `/island admin debug false` — don't leave it on permanently, it produces one line per interaction.
+Enable debug logging with [`/island admin debug true`](Commands-‐-Admin) to see, for every interaction, exactly how the permission system arrived at its decision. Turn it back off with `/island admin debug false` — don't leave it on permanently, it produces one line per interaction.
 
 ## Anatomy of a log line
 
