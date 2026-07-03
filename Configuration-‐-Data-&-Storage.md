@@ -30,7 +30,7 @@ Almost every file above is managed by `ResourceManager.generateFile(...)`. The p
 This means:
 - A manual edit to, say, `registries/permissions/create.json` survives a server restart and a mod update, as long as the file continues to exist.
 - If a new mod version adds a **new** file (e.g. `registries/permissions/newmod.json`), it just gets created without touching anything else.
-- Want a file reset back to the mod's default? Delete it from disk and restart (or run `/island admin reload`, see [Admin Commands](Admin-Commands)).
+- Want a file reset back to the mod's default? Delete it from disk and restart (or run `/island admin reload`, see [Admin Commands](Commands-‐-Admin)).
 
 For entire folders (`registries/permissions/`, `registries/groups/`), the same thing happens per file inside that folder, via `extractResourceDirectory(...)`.
 
@@ -38,13 +38,13 @@ For entire folders (`registries/permissions/`, `registries/groups/`), the same t
 
 | File / folder | Contents | See also |
 |---|---|---|
-| `registries/permissions/<mod>.json` | Which permissions a mod has, with their triggers and block/item/entity matching | [Permission System](Permission-System) |
-| `registries/groups/<mod>.json` | Reusable block/item/entity groups that permissions can reference (`#groupname`) | [Permission System](Permission-System) |
-| `registries/BiomeRegistry.json` | Biome → icon mapping for the biome-picker menu | [Void Protection & Biome Registry](Void-Protection-Biome-Registry) |
-| `void_protection.json` | Which entity types are protected from out-of-world damage | [Void Protection & Biome Registry](Void-Protection-Biome-Registry) |
-| `guis/*.json` | The layout of every menu (items, slots, fillers, click actions) | [Hooking a Custom Client GUI](Hooking-A-Custom-Client-GUI) |
+| `registries/permissions/<mod>.json` | Which permissions a mod has, with their triggers and block/item/entity matching | [Permission System](Configuration-‐-Permission-System) |
+| `registries/groups/<mod>.json` | Reusable block/item/entity groups that permissions can reference (`#groupname`) | [Permission System](Configuration-‐-Permission-System) |
+| `registries/BiomeRegistry.json` | Biome → icon mapping for the biome-picker menu | [Void Protection & Biome Registry](Configuration-‐-Void-Protection-&-Biome-Registry) |
+| `void_protection.json` | Which entity types are protected from out-of-world damage | [Void Protection & Biome Registry](Configuration-‐-Void-Protection-&-Biome-Registry) |
+| `guis/*.json` | The layout of every menu (items, slots, fillers, click actions) | [Hooking a Custom Client GUI](Developer-GUI-‐-Custom-Client-GUI) |
 | `language.json` | Translation strings fetched via `SkyBlockAddonLanguage.getLocalizedString(...)` | — |
-| `structures/island.nbt` | The NBT structure placed on `/island create` | [User Commands](User-Commands) |
+| `structures/island.nbt` | The NBT structure placed on `/island create` | [User Commands](Commands-‐-User) |
 
 ## Per-island data: stored in the world save, not in `config/`
 
@@ -63,16 +63,8 @@ This is handled by `NBTEncoder.saveToFile(Collection<Island>, Path)`: it iterate
 Practically, this means:
 - Island data is **per world save**. Copying/backing up a world backs up all island data with it; deleting the world deletes all islands with it.
 - An individual island can be inspected, backed up, or restored by copying just its one `.nbt` file — you don't need to touch anything else.
-- `/island admin load <islanddata> <uuid>` (see [Admin Commands](Admin-Commands)) reads directly from this per-island file layout to reload/restore a specific island.
+- `/island admin load <islanddata> <uuid>` (see [Admin Commands](Commands-‐-Admin)) reads directly from this per-island file layout to reload/restore a specific island.
 
 ### The world capability
 
 Beyond the per-island files, SkyblockAddon also attaches a Forge **Capability** (`SkyblockAddonWorldProvider` / `SkyblockAddonWorldCapability`) to the Overworld's `ServerLevel`. This capability is `INBTSerializable`, so Forge automatically saves/loads it as part of that level's own save data (i.e., inside the world save, scoped to the Overworld dimension specifically — this is also why cross-dimension lookups like the Nether-portal permission check need to explicitly fetch the Overworld level to read this capability, rather than reading it from whichever dimension the player currently happens to be in). This capability is where island-generation bookkeeping (reserving a location for a new island, tracking which world positions are already claimed) lives, separate from the fully-formed per-island NBT files described above.
-
-### `/island admin reload`
-
-Reloads on demand:
-- every `registries/permissions/*.json` and `registries/groups/*.json` file, back into memory,
-- every `guis/*.json` file.
-
-It does **not** reload per-island world data — that's not a config concept, it's live server state tied to the running world.
