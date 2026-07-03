@@ -99,6 +99,8 @@ Multiple segments on the same line are written as separate strings in the same i
 ["{\"text\": \"♦ Status: \", \"color\": \"dark_gray\"}", "{\"text\": \"Enabled\", \"color\": \"green\"}"]
 ```
 
+> Note: this generic `lore` field only supports static, always-shown text. Permission entries specifically also support a separate, mod-aware `"contains"` field that generates a filtered "Contains: ..." line dynamically at render time — that's a permission-specific mechanism, not part of this general GUI schema. See [Permission System](Configuration-‐-Permission-System#dynamic-contains-lore-mod-aware) for how it works.
+
 ## Putting it together: a minimal example
 
 ```json
