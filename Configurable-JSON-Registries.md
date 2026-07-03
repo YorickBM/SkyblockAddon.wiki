@@ -1,3 +1,0 @@
-## Permissions
-
-## Biomes
