@@ -25,7 +25,7 @@ Have you found bugs, issues, and/or errors that can be reported within this GitH
 - [Data & Storage](Configuration-‐-Data-&-Storage) — where and how all data is stored (config files, registries, per-island world data).
 - [Permission System](Configuration-‐-Permission-System) — how groups and permissions fit together, how triggers work, and known pitfalls.
 - [Void Protection & Biome Registry](Configuration-‐-Void-Protection-&-Biome-Registry) — how players are protected from the void and how the island biome system works.
-- [Configuring GUIs via JSON](Configuration---Configuring-GUIs-Via-JSON) — the schema behind every `guis/*.json` menu file: items, fillers, actions, conditions, and dynamic/paginated content.
+- [Configuring GUIs via JSON](Configuration-‐-Configuring-GUIs-Via-JSON) — the schema behind every `guis/*.json` menu file: items, fillers, actions, conditions, and dynamic/paginated content.
 
 ## Commands
 - [Admin Commands](Commands-‐-Admin) — every `/island admin ...` subcommand.
