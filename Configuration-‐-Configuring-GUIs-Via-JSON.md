@@ -41,7 +41,7 @@ For where these files live and how they get extracted/reloaded, see [Data & Stor
 | `item.display_name` | list of text-component strings | Only the first entry is used as the actual item name. |
 | `item.item` | string | Registry id of the item/block used as the icon. |
 | `item.amount` | int | Stack size shown (purely visual). |
-| `item.lore` | list of lists of text-component strings | Each inner list is one lore line; each string in it is one text segment on that line (this is why lore lines with multiple colors are written as `["seg1", "seg2"]` rather than one combined string). |
+| `item.lore` | list of lore lines | See "Lore segments, conditions & the join builder" below — this is a structured, conditional format, not raw strings. |
 | `item.data` | map of string→string | Written into the item's own NBT under a `"skyblockaddon"` compound tag. This is how, for example, the permission menu bakes a `permission_id` into each permission's icon — see the `SetGroupPermission` example in [Island Event System & Hooks](Developer-GUI-‐-Island-Event-System-&-Hooks). |
 | `slot` | int | Exact inventory slot index (0-based, row-major) this item is pinned to. |
 | `action.onClick` / `action.onSecondClick` | fully-qualified class name | The event class to construct and post on left-click / right-click. Must be a `GuiClickItemEvent` subclass (see [Island Event System & Hooks](Developer-GUI-‐-Island-Event-System-&-Hooks) for the built-in action classes, or your own — see [Hooking a Custom Client GUI](Developer-GUI-‐-Custom-Client-GUI)). |
@@ -81,25 +81,76 @@ Fillers cover repeating regions instead of a single slot:
 
 ### Dynamic fillers (pagination)
 
-Any menu that lists a variable, potentially-paginated set of things — the permission list, the biome picker, the members list — uses a filler with an `event` class instead of (or alongside) a fixed `item`. That class must extend `yorickbm.guilibrary.events.GuiDrawFillerEvent` and is backed by a `SkyblockAddonRegistry` implementation that supplies one item per underlying data object (a `Permission`, a biome entry, a member, etc.) — see `RegistryEvents` (and its nested `PermissionsRegistry`, `GroupsRegistry`, `BiomeRegistry`, `MembersRegistry`, `IslandRegistry` variants) for the built-in ones. This is also the mechanism that automatically substitutes `%data_group_name%`, `%data_status%`, and any other `%data_<key>%` placeholder in an item's `display_name`/`lore` — see [Permission System](Permission-System) for a concrete example of how that's used.
+Any menu that lists a variable, potentially-paginated set of things — the permission list, the biome picker, the members list — uses a filler with an `event` class instead of (or alongside) a fixed `item`. That class must extend `yorickbm.guilibrary.events.GuiDrawFillerEvent` and is backed by a `SkyblockAddonRegistry` implementation that supplies one item per underlying data object (a `Permission`, a biome entry, a member, etc.) — see `RegistryEvents` (and its nested `PermissionsRegistry`, `GroupsRegistry`, `BiomeRegistry`, `MembersRegistry`, `IslandRegistry` variants) for the built-in ones. This is also the mechanism that automatically substitutes `%data_group_name%`, `%data_status%`, and any other `%data_<key>%` placeholder in an item's `display_name`/`lore` — see [Permission System](Configuration-‐-Permission-System) for a concrete example of how that's used.
 
 You will not normally need to write a new one of these — the built-in registries already cover permissions, groups, group members, biomes, and islands. It's mentioned here so the `"event"` field in `guis/permissions.json`, `guis/biomes.json`, etc. doesn't look mysterious when you're reading them.
 
-## Text component strings
+## Lore segments, conditions & the join builder
 
-Every place that takes "text-component JSON strings" in this schema (`display_name`, `title`, `lore` segments) is a raw Minecraft text component, serialized as a string:
+Lore is not just static text — every line is either a **plain segment list** or a **join** (a filtered, comma-joined list built from a set of candidate entries). Both are driven entirely by JSON; there is no lore-building code left anywhere in the mod's Java.
 
-```json
-"{\"text\": \"Status: \", \"color\": \"dark_gray\"}"
-```
-
-Multiple segments on the same line are written as separate strings in the same inner list, so they can each have their own color:
+### Plain lines
 
 ```json
-["{\"text\": \"♦ Status: \", \"color\": \"dark_gray\"}", "{\"text\": \"Enabled\", \"color\": \"green\"}"]
+[
+  {"text": "♦ Status: ", "color": "dark_gray"},
+  {"text": "%data_status% ", "color": "white"}
+]
 ```
 
-> Note: this generic `lore` field only supports static, always-shown text. Permission entries specifically also support a separate, mod-aware `"contains"` field that generates a filtered "Contains: ..." line dynamically at render time — that's a permission-specific mechanism, not part of this general GUI schema. See [Permission System](Configuration-‐-Permission-System#dynamic-contains-lore-mod-aware) for how it works.
+Each segment is an object, not a raw text-component string:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `text` | string | The text itself (can include `%data_x%` placeholders, see [Permission System](Configuration-‐-Permission-System)). |
+| `color` | string | Standard Minecraft color name. |
+| `bold` / `italic` | boolean | Optional styling. |
+| `conditions` | list of strings | Optional — hide just this segment unless met (see below). |
+
+### Conditions
+
+Any segment (in a plain line, or inside a `join`) can carry a `conditions` list. A condition that fails hides just that segment — not the whole item, unless every segment on the line fails. Recognised conditions (all negatable with a leading `!`):
+
+| Condition | True when... |
+|---|---|
+| `is_admin` | The viewer is the island's owner/admin. |
+| `is_op` | The viewer has server op permissions. |
+| `is_part` | The viewer is a member of the island being viewed. |
+| `mod:<id>` | The given mod id is currently loaded on this server. |
+
+This is the same condition vocabulary used by whole-item/filler `"conditions"` fields (see the static items section above) — one shared evaluator, so `is_admin`/`is_op`/`is_part`/`mod:<id>` behave identically everywhere you can write a `conditions` list, whether that's a whole item, a filler, or a single lore segment.
+
+### The `join` builder
+
+A `join` line builds itself from a filtered, comma-separated list of candidate entries — this is the generic replacement for ever hand-writing a "Contains: X, Y, Z" style line:
+
+```json
+{
+  "join": {
+    "prefix": {"text": "♦ Contains: ", "color": "dark_gray"},
+    "separator": {"text": ", ", "color": "gray"},
+    "entries": [
+      {"text": "Repeater", "color": "white", "conditions": ["mod:minecraft"]},
+      {"text": "Comparator", "color": "white", "conditions": ["mod:minecraft"]},
+      {"text": "Create Repeater/Extender variants", "color": "white", "conditions": ["mod:create"]}
+    ],
+    "conditions": ["is_op"]
+  }
+}
+```
+
+| Field | Type | Meaning |
+|---|---|---|
+| `prefix` | segment (optional) | Shown once, before the joined entries. |
+| `separator` | segment (optional) | Inserted between surviving entries (never trailing, never leading). |
+| `entries` | list of segments | Each filtered independently by its own `conditions`. |
+| `conditions` | list of strings (optional) | Hides the *entire* line, checked before `entries` are even considered. |
+
+Entries whose conditions fail are dropped silently; if every entry fails, the whole line disappears rather than showing an empty "Contains: " line. This is exactly what powers the permission system's mod-aware "Contains" lines — see [Permission System](Configuration-‐-Permission-System#dynamic-contains-lore-mod-aware) for a permission-flavored example, but the mechanism itself lives here and works in any `guis/*.json` file, not just permissions.
+
+### Text component styling
+
+Under the hood, each rendered segment still becomes a standard Minecraft text component; `text`/`color`/`bold`/`italic` map directly to that. If you need styling this schema doesn't expose (e.g. `obfuscated`, hover events), that's a sign the segment model needs extending — it's a small, generic class (`LoreSegmentJson`), not something baked into any specific menu.
 
 ## Putting it together: a minimal example
 
