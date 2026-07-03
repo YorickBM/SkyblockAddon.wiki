@@ -116,36 +116,46 @@ Permissions for the same trigger are checked **in order** (in practice, lower `p
 
 ## Dynamic "Contains" lore (mod-aware)
 
-Instead of hand-writing a "Contains: X, Y, Z" lore line — which is how every permission used to look, and the source of a lot of inconsistency — a permission can declare a structured `"contains"` list instead:
+Instead of hand-writing a "Contains: X, Y, Z" lore line — which is how every permission used to look, and the source of a lot of inconsistency — a permission's `item.lore` can use a `join` line: a declarative, filtered, comma-joined list, built entirely in JSON.
 
 ```json
 {
   "id": "redstone_delays",
   ...
-  "contains": [
-    {"mod": "minecraft", "label": "Repeater"},
-    {"mod": "minecraft", "label": "Comparator"},
-    {"mod": "create", "label": "Create Repeater/Extender variants"}
-  ]
+  "item": {
+    ...
+    "lore": [
+      [{"text": "» Click to toggle the status of this permission for %data_group_name%.", "color": "dark_gray"}],
+      [{"text": " ", "color": "dark_gray"}],
+      [{"text": "♦ Status: ", "color": "dark_gray"}, {"text": "%data_status% ", "color": "white"}],
+      {
+        "join": {
+          "prefix": {"text": "♦ Contains: ", "color": "dark_gray"},
+          "separator": {"text": ", ", "color": "gray"},
+          "entries": [
+            {"text": "Repeater", "color": "white", "conditions": ["mod:minecraft"]},
+            {"text": "Comparator", "color": "white", "conditions": ["mod:minecraft"]},
+            {"text": "Create Repeater/Extender variants", "color": "white", "conditions": ["mod:create"]}
+          ]
+        }
+      }
+    ]
+  }
 }
 ```
 
-At render time, `PermissionLoreBuilder.buildContainsLoreLine(...)` filters this list down to only the entries whose `mod` is actually loaded on this server (`ModList.isLoaded(...)`), then joins the survivors into a single line (`white` labels, `gray` commas), appended right after the standard status boilerplate. If none of the tagged mods are loaded, no "Contains" line is added at all — there's no empty/dangling line.
-
-This is what replaced the old "Contains: All fence gate variants. If Macaw's Fences is installed: all railing gates." style of hand-written conditional text — instead:
+Each entry is filtered by its own `conditions` at render time; entries whose mod isn't loaded simply don't appear, and if none of them survive, the whole line is omitted rather than showing up empty. This is what replaced the old "Contains: All fence gate variants. If Macaw's Fences is installed: all railing gates." style of hand-written conditional text on `interact_fence_gates` — now:
 
 ```json
-"contains": [
-  {"mod": "minecraft", "label": "Fence Gates"},
-  {"mod": "mcwfences", "label": "Railing Gates"}
+"entries": [
+  {"text": "Fence Gates", "color": "white", "conditions": ["mod:minecraft"]},
+  {"text": "Railing Gates", "color": "white", "conditions": ["mod:mcwfences"]}
 ]
 ```
 
-The `mod` field can be omitted (or left empty) for an entry that should always show regardless of what's loaded — useful for describing the permission's own base mod, which is always guaranteed to be loaded anyway.
+This isn't a permission-specific feature — it's part of the general lore schema every `guis/*.json` file and every permission's `item.lore` shares. See [Configuring GUIs via JSON](Configuration-‐-Configuring-GUIs-Via-JSON) for the full mechanism (the `LoreSegmentJson`/`LoreJoinJson` schema, and the complete condition vocabulary, which now also includes `is_admin`/`is_op`/`is_part` on individual lore segments — not just whole items). This page just shows the permission-flavored example.
 
-Use this instead of writing "Contains: ..." as static lore whenever a permission covers more than one item, especially when some of those items only exist if an optional companion mod is also installed. Reserve a plain static "Allows: ..." lore line (written directly, no special field) for a single behavioral description rather than a list of things (see `create_seats` or `vh_enter_vault` for examples) — that doesn't need mod-filtering since it's inherent to the permission's own mod, which must already be loaded for the permission to exist at all.
-
-This is a permission-specific mechanism, not part of the generic `guis/*.json` schema — see [Configuring GUIs via JSON](Configuration-‐-Configuring-GUIs-Via-JSON) for how plain, static lore lines work in menu files in general.
+Use a `join` line instead of writing "Contains: ..." as static text whenever a permission covers more than one item, especially when some of those items only exist if an optional companion mod is also installed. Reserve a plain static "Allows: ..." lore line for a single behavioral description rather than a list of things (see `create_seats` or `vh_enter_vault` for examples) — a plain line doesn't need the `join` builder since it's just one segment.
 
 ## Checklist for a new permission
 
