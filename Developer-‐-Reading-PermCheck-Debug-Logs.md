@@ -1,4 +1,4 @@
-Enable debug logging with [`/island admin debug true`](Admin-Commands) to see, for every interaction, exactly how the permission system arrived at its decision. Turn it back off with `/island admin debug false` — don't leave it on permanently, it produces one line per interaction.
+Enable debug logging with [`/island admin debug true`](Comands---Admin) to see, for every interaction, exactly how the permission system arrived at its decision. Turn it back off with `/island admin debug false` — don't leave it on permanently, it produces one line per interaction.
 
 ## Anatomy of a log line
 
@@ -11,7 +11,7 @@ Enable debug logging with [`/island admin debug true`](Admin-Commands) to see, f
 
 | Field | Meaning |
 |---|---|
-| `trigger` | Which trigger fired (see [Permission System](Permission-System) for the full catalog). |
+| `trigger` | Which trigger fired (see [Permission System](Configuration-‐-Permission-System) for the full catalog). |
 | `block=` / `item=` / `entity=` | What was interacted with. |
 | `group=[...]` | The player's permission group on this island. |
 | `-> ALLOWED` / `-> BLOCKED` | Final result. |
@@ -33,22 +33,22 @@ The group simply hasn't enabled this permission. This is **not a bug** — go to
 ```
 block=the_vault:card_essence_extractor ... Blocked permissions: use_anvils
 ```
-This is the `#groupname`-matches-everything symptom from [Permission System](Permission-System). Check whether `use_anvils` (or whichever permission is showing up here incorrectly) references a `#groupname` that doesn't exist, e.g. due to a typo in `groups/*.json`. Fix the group name/spelling, not the permission itself.
+This is the `#groupname`-matches-everything symptom from [Permission System](Configuration-‐-Permission-System). Check whether `use_anvils` (or whichever permission is showing up here incorrectly) references a `#groupname` that doesn't exist, e.g. due to a typo in `groups/*.json`. Fix the group name/spelling, not the permission itself.
 
 ### 3. The same interaction logs twice, with a different trigger
 ```
 [PermCheck] trigger=onRightClickBlock block=easy_villagers:... -> ALLOWED
 [PermCheck] trigger=onEVBlockInteract block=easy_villagers:... -> ALLOWED
 ```
-Normal for mods with their own, extra-specific mixin trigger on top of the generic check (see [Mixin Reference](Mixin-Reference)) — both checks run independently. If you see this happening for a block from a **different** mod than the one the second trigger belongs to (e.g. `onEVBlockInteract` firing on a `the_vault:` block), that mixin is missing a namespace guard.
+Normal for mods with their own, extra-specific mixin trigger on top of the generic check (see [Mixin Reference](Developer-‐-Mixin-Reference)) — both checks run independently. If you see this happening for a block from a **different** mod than the one the second trigger belongs to (e.g. `onEVBlockInteract` firing on a `the_vault:` block), that mixin is missing a namespace guard.
 
 ### 4. No PermCheck line at all, despite expecting an interaction
 If you expect an interaction to be checked (e.g. entering a portal) but see **no** log line whatsoever, the underlying mixin/listener probably isn't firing. Check:
 - Is the mixin listed in the right `*.mixin.json` under `"server"`?
-- Is the `method` value in the `@Inject` annotation the correct SRG name (see the warning in [Mixin Reference](Mixin-Reference))?
+- Is the `method` value in the `@Inject` annotation the correct SRG name (see the warning in [Mixin Reference](Developer-‐-Mixin-Reference))?
 
 ### 5. Server says `BLOCKED`, but the player still sees (part of) the interaction happen
-This is a client/server desync, not a bug in the permission check itself — the server correctly denied it, but the client had already shown an animation/GUI/sound locally before the server could respond. See the "Client/server desync" section in [Mixin Reference](Mixin-Reference) for the generic fix already in place in `PermissionEvents.denyEvent(...)`.
+This is a client/server desync, not a bug in the permission check itself — the server correctly denied it, but the client had already shown an animation/GUI/sound locally before the server could respond. See the "Client/server desync" section in [Mixin Reference](Developer-‐-Mixin-Reference) for the generic fix already in place in `PermissionEvents.denyEvent(...)`.
 
 ## Quick diagnosis checklist
 
