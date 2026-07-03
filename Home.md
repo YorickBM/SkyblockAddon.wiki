@@ -34,6 +34,7 @@ Have you found bugs, issues, and/or errors that can be reported within this GitH
 - [Adding Support for a New Mod](Adding-Support-For-A-New-Mod) — the workflow for wiring up groups/permissions for a new mod.
 - [Mixin Reference](Mixin-Reference) — every mixin, its purpose, and why it exists.
 - [Hooking a Custom Client GUI](Hooking-A-Custom-Client-GUI) — how another mod can replace SkyblockAddon's default GUI with its own screen.
+- [Island Event System & Hooks](Island-Event-System-And-Hooks) — how to trigger island actions (set spawn, kick a member, toggle a permission, ...) or react to them, without calling SkyblockAddon's internal functions directly.
 
 ## Troubleshooting
 - [Reading PermCheck Debug Logs](Reading-PermCheck-Debug-Logs) — how to read and interpret the permission system's debug output.
