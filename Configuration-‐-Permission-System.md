@@ -1,4 +1,4 @@
-This is the core page for anyone configuring permissions for a (new) mod. Read this before starting on [Adding Support for a New Mod](Adding-Support-For-A-New-Mod).
+This is the core page for anyone configuring permissions for a (new) mod. Read this before starting on [Adding Support for a New Mod](Configuration-‐-Adding-Support-for-a-New-Mod).
 
 ## Two kinds of files
 
@@ -108,16 +108,16 @@ A pattern starting with `!` explicitly excludes. If a context key's list contain
 | `onEPBlockInteract` | Easy Piglins block interaction (Barterer) |
 | `onPickupPiglin` | Easy Piglins pickup action |
 
-See [Mixin Reference](Mixin-Reference) for the full list including which class/method each mixin targets.
+See [Mixin Reference](Developer-‐-Mixin-Reference) for the full list including which class/method each mixin targets.
 
 ## Priority & evaluation order
 
-Permissions for the same trigger are checked **in order** (in practice, lower `priority` is evaluated first — verify this locally using the debug log, see [Reading PermCheck Debug Logs](Reading-PermCheck-Debug-Logs)). As soon as the **first applicable** (non-ignored) permission is found, it alone decides the result — permissions further down the list are never checked. This is exactly why an accidental "matches everything" permission with a low priority (like the `anvils` example) can cause so much damage: it gets found first and blocks everything listed after it, for blocks it actually has nothing to do with.
+Permissions for the same trigger are checked **in order** (in practice, lower `priority` is evaluated first — verify this locally using the debug log, see [Reading PermCheck Debug Logs](Developer-‐-Reading-PermCheck-Debug-Logs)). As soon as the **first applicable** (non-ignored) permission is found, it alone decides the result — permissions further down the list are never checked. This is exactly why an accidental "matches everything" permission with a low priority (like the `anvils` example) can cause so much damage: it gets found first and blocks everything listed after it, for blocks it actually has nothing to do with.
 
 ## Checklist for a new permission
 
 1. Does a generic group (`doors`, `redstone_switches`, etc.) already cover this block anyway? If so, do nothing.
 2. If not: is there a logically related existing group worth extending (like extending `redstone_delays`)?
 3. If not: create a new group, or use an inline regex directly in `data.block` (no `#` reference needed for simple, unique patterns).
-4. Pick the right trigger(s) — usually `onRightClickBlock`. Only if the interaction doesn't go through the normal `Block.use()` path (e.g. entity collision like portals) is a mixin needed — see [Mixin Reference](Mixin-Reference).
+4. Pick the right trigger(s) — usually `onRightClickBlock`. Only if the interaction doesn't go through the normal `Block.use()` path (e.g. entity collision like portals) is a mixin needed — see [Mixin Reference](Developer-‐-Mixin-Reference).
 5. Validate the JSON and test with `/island admin debug true` + `/island admin reload`.
