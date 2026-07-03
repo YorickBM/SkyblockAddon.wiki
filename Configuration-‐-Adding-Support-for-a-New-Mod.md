@@ -15,7 +15,7 @@ A mixin is only needed when:
 - the mechanism runs via **entity collision** instead of a click (like portals via `entityInside`), or
 - you need to catch something **earlier** than the point where the generic check would already block it (e.g. immediately on entering, instead of only after a dimension change).
 
-See [Mixin Reference](Mixin-Reference) for existing examples and which pattern applies.
+See [Mixin Reference](Developer-‐-Mixin-Reference) for existing examples and which pattern applies.
 
 ## Step 2: write the groups.json (optional)
 
@@ -61,9 +61,9 @@ For a mod with only one or two interactive blocks, a simple wildcard group (`mym
 ```
 
 Notes:
-- `"category"` must be a category that actually exists in `guis/permissions.json` (see [Hooking a Custom Client GUI](Hooking-A-Custom-Client-GUI) for where that file lives), otherwise the permission is active but invisible in the menu.
-- If this permission's contents span multiple items, use the structured `"contains"` field (see [Permission System](Permission-System)) instead of hand-writing a "Contains: ..." lore line — it's automatically filtered by which mods are actually loaded.
-- After writing it, always check: **does every `#groupname` reference actually point to a group that exists?** See the pitfall in [Permission System](Permission-System) — a dangling reference matches everything, not nothing.
+- `"category"` must be a category that actually exists in `guis/permissions.json` (see [Hooking a Custom Client GUI](Developer-GUI-‐-Custom-Client-GUI) for where that file lives), otherwise the permission is active but invisible in the menu.
+- If this permission's contents span multiple items, use the structured `"contains"` field (see [Permission System](Configuration-‐-Permission-System)) instead of hand-writing a "Contains: ..." lore line — it's automatically filtered by which mods are actually loaded.
+- After writing it, always check: **does every `#groupname` reference actually point to a group that exists?** See the pitfall in [Permission System](Configuration-‐-Permission-System) — a dangling reference matches everything, not nothing.
 
 ## Step 4: consider whether something should be covered more broadly
 
@@ -79,4 +79,4 @@ Does the mod instead add a variant of a concept already covered by another mod's
 4. Interact with the block as a member of a group without the permission → should show up in the log as `BLOCKED` with your permission ID.
 5. Enable the permission for that group, try again → `ALLOWED`.
 
-See [Reading PermCheck Debug Logs](Reading-PermCheck-Debug-Logs) for how to read that output, including how to spot an accidentally-matches-everything permission (it shows up as "Blocked" on blocks that clearly have nothing to do with it).
+See [Reading PermCheck Debug Logs](Developer-‐-Reading-PermCheck-Debug-Logs) for how to read that output, including how to spot an accidentally-matches-everything permission (it shows up as "Blocked" on blocks that clearly have nothing to do with it).
